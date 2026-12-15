@@ -129,10 +129,10 @@ uint8_t* Renderer::RenderScene(const std::string& filename, uint32_t samplesX, u
     printf("Scene:\n");
     printf("\tGlobal ambient intensity: (%lf %lf %lf)\n", sceneInfo.GlobalAmbient.x, sceneInfo.GlobalAmbient.y, sceneInfo.GlobalAmbient.z);
     printf("Lights:\n");
-    for(int32_t i = 0; i < sceneInfo.Lights.size(); i++)
+    for(size_t i = 0; i < sceneInfo.Lights.size(); i++)
     {
         const Light& light = sceneInfo.Lights[i];
-        printf("\tLight %d\n", i);
+        printf("\tLight %lld\n", i);
         if(light.Type == LightType::Directional)
         {
             printf("\t\tType: Directional\n");
@@ -147,10 +147,10 @@ uint8_t* Renderer::RenderScene(const std::string& filename, uint32_t samplesX, u
         printf("\t\tIntensity: %lf %lf %lf\n", light.Intensity.x, light.Intensity.y, light.Intensity.z);
     }
     printf("Shapes:\n");
-    for(int32_t i = 0; i < sceneInfo.Shapes.size(); i++)
+    for(size_t i = 0; i < sceneInfo.Shapes.size(); i++)
     {
         const Shape& shape = sceneInfo.Shapes[i];
-        printf("\tShape %d\n", i);
+        printf("\tShape %lld\n", i);
         printf("\t\tShapeType: %s\n", shape.ShapeType == ShapeType::Plane ? "Plane" : "Sphere");
         printf("\t\tObjectType: %s\n", shape.ObjectType == ObjectType::Object ? "Object" : (shape.ObjectType == ObjectType::Transparent ? "Transparent" : "Reflective"));
         printf("\t\tParams: %lf %lf %lf %lf\n", shape.Params.x, shape.Params.y, shape.Params.z, shape.Params.w);
@@ -166,7 +166,7 @@ uint8_t* Renderer::RenderScene(const std::string& filename, uint32_t samplesX, u
 
     std::vector<Ray> samples = camera.GenerateSamples();
     uint8_t* buffer = new uint8_t[samples.size() * 3];
-    for(uint32_t i = 0; i < samples.size(); i++)
+    for(size_t i = 0; i < samples.size(); i++)
     {
         glm::dvec3 color = RayTrace(sceneInfo, samples[i], 5, 0);
         buffer[3 * i + 0] = color.r * 255;
