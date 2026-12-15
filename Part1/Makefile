@@ -2,7 +2,7 @@
 workspaceFolder = .
 # Compile and link with FFTW (Fastest Fourier Transform in the West): true / false
 # Can also be set from the command line, e.g: make ENABLE_FFTW=true
-ENABLE_FFTW ?= false
+ENABLE_FFTW ?= true
 
 # Detect OS
 ifeq ($(OS),Windows_NT) # Windows

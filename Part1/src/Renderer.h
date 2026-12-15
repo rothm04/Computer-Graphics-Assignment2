@@ -28,19 +28,19 @@ enum LightType : uint8_t
 
 struct Material
 {
-    glm::vec3 Ka;
-    glm::vec3 Kd;
-    glm::vec3 Ks;
-    glm::vec3 Kr;
-    glm::vec3 Kt;
-    float Shininess;
+    glm::dvec3 Ka;
+    glm::dvec3 Kd;
+    glm::dvec3 Ks;
+    glm::dvec3 Kr;
+    glm::dvec3 Kt;
+    double Shininess;
 };
 
 struct Shape
 {
     ShapeType ShapeType;
     ObjectType ObjectType;
-    glm::vec4 Params;
+    glm::dvec4 Params;
     Material Material;
 };
 
@@ -48,22 +48,22 @@ struct HitResult
 {
     bool Hit;
     Shape HitShape;
-    glm::vec3 HitPoint;
-    glm::vec3 Normal;
+    glm::dvec3 HitPoint;
+    glm::dvec3 Normal;
 };
 
 struct Light
 {
     LightType Type;
-    glm::vec3 Direction;
-    glm::vec3 Position;
-    glm::vec3 Intensity;
-    float CutoffAngle;
+    glm::dvec3 Direction;
+    glm::dvec3 Position;
+    glm::dvec3 Intensity;
+    double CutoffAngle;
 };
 
 struct SceneInfo
 {
-    glm::vec3 GlobalAmbient;
+    glm::dvec3 GlobalAmbient;
     std::vector<Light> Lights;
     std::vector<Shape> Shapes;
 };
@@ -74,13 +74,13 @@ public:
     Renderer() = default;
     ~Renderer() = default;
 
-    uint8_t* RenderScene(const std::string& filename) const;
+    uint8_t* RenderScene(const std::string& filename, uint32_t samplesX, uint32_t samplesY) const;
 
 private:
-    glm::vec3 RayTrace(const SceneInfo& sceneInfo, const Ray& ray, int32_t depth, bool medium) const;
+    glm::dvec3 RayTrace(const SceneInfo& sceneInfo, const Ray& ray, int32_t depth, bool medium) const;
     HitResult TestHit(const SceneInfo& sceneInfo, const Ray& ray) const;
-    glm::vec3 CalculateColor(const SceneInfo& scene, const Ray& ray, const HitResult& hitResult, int32_t depth, bool medium) const;
-    glm::vec3 CheckerboardColor(const glm::vec3& color, const glm::vec3& hitPoint) const;
+    glm::dvec3 CalculateColor(const SceneInfo& scene, const Ray& ray, const HitResult& hitResult, int32_t depth, bool medium) const;
+    glm::dvec3 CheckerboardColor(const glm::dvec3& color, const glm::dvec3& hitPoint) const;
 
 private:
     static const HitResult NoHit;
