@@ -81,7 +81,7 @@ Frequncies GenerateFT(const std::string& filename) {
 
             double fx = (double) x / w;                
             double fy = (double) (y <= h / 2 ? y : y - h) / h;
-            double freq = glm::sqrt(fx * fx + fy * fy);
+            
             maxFreqX = glm::max(maxFreqX, glm::abs(fx));
             maxFreqY = glm::max(maxFreqY, glm::abs(fy));
         }
@@ -121,7 +121,7 @@ int main()
         "scene41",
         "scene51",
     };
-    for(int32_t i = 0; i < sizeof(filenames) / sizeof(const char*); i++)
+    for(size_t i = 0; i < sizeof(filenames) / sizeof(const char*); i++)
     {
         GenerateImage(renderer, filenames[i], filenames[i], SAMPLES_X, SAMPLES_Y);
     }
@@ -129,6 +129,6 @@ int main()
     GenerateImage(renderer, "checkerboard", "checkerboard", SAMPLES_X, SAMPLES_Y);
     Frequncies freq = GenerateFT("checkerboard");
     GenerateImage(renderer, "checkerboard", "checkerboard-resampled", freq.fx * 2 * SAMPLES_X, freq.fy * 2 * SAMPLES_Y);
-    
+
     return 0;
 }
